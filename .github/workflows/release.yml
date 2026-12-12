@@ -1,0 +1,46 @@
+name: Release
+
+# Push a tag such as v1.0.0 to publish the offline demo APK and web build.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.7'
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter test
+      - name: Build APK
+        run: >
+          flutter build apk --release
+          --build-name "${GITHUB_REF_NAME#v}"
+          --build-number "${{ github.run_number }}"
+          --dart-define-from-file=config/env/demo.json
+      - name: Build web
+        run: >
+          flutter build web --release --no-web-resources-cdn
+          --dart-define-from-file=config/env/demo.json
+      - name: Package
+        run: |
+          mv build/app/outputs/flutter-apk/app-release.apk "YouWELL-${GITHUB_REF_NAME}.apk"
+          (cd build/web && zip -qr "../../YouWELL-${GITHUB_REF_NAME}-web.zip" .)
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            YouWELL-${{ github.ref_name }}.apk
+            YouWELL-${{ github.ref_name }}-web.zip
+          generate_release_notes: true

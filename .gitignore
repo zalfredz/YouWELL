@@ -1,0 +1,31 @@
+# Flutter/Dart
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+/build/
+
+# Native platforms are version-controlled. Only generated state inside each
+# platform is ignored by android/.gitignore and ios/.gitignore.
+linux/
+macos/
+windows/
+
+# Editor and generated project metadata
+.idea/
+*.iml
+
+# Local configuration and OS files
+.env
+.env.*
+CLAUDE.md
+config/env/*.json
+!config/env/*.example.json
+!config/env/demo.json
+.DS_Store
+.tools/
+node_modules/
+test-results/
+# Widget Preview related
+.widget_preview/

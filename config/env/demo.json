@@ -1,0 +1,6 @@
+{
+  "APP_NAME": "YouWELL",
+  "APP_ENV": "demo",
+  "LOCAL_STORAGE_KEY": "youwell.local.v3",
+  "AUTH_ENABLED": "false"
+}
